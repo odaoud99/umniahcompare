@@ -9,5 +9,5 @@ for (const side of ['Left','Right']) {
   header.before(clear);
   clear.onclick=()=>{w('ws'+side).value='';wsRows=[];wsEdit();w('wsSummary').textContent=(side==='Left'?'Source':'Target')+' cleared';w('ws'+side).focus()};
 }
-w('wsResults').addEventListener('click',e=>{const cell=e.target.closest('.ws-cell');if(!cell)return;const side=cell===cell.parentElement.firstElementChild?'Left':'Right';const line=Number(cell.querySelector('span').textContent)||1;wsEdit();const field=w('ws'+side);const lines=field.value.split('\n');let position=0;for(let i=0;i<Math.min(line-1,lines.length);i++)position+=lines[i].length+1;field.focus();field.setSelectionRange(position,position);field.scrollTop=Math.max(0,(line-5)*26);w('wsSummary').textContent='Edit either side, then select Compare now';});
+
 w('wsSummary').textContent='Paste into either side, then compare';
