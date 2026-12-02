@@ -1,0 +1,341 @@
+Umniah Compare is a professional file and data comparison tool developed by Scooter Software. It is widely used by network engineers, system administrators, developers, and operations teams to compare, synchronize, and manage differences between files, folders, source code, and remote systems.
+
+Main Functions of Umniah Compare
+1. Folder Compare
+
+Compare two directories and identify:
+
+Missing files
+New files
+Modified files
+Duplicate files
+File size differences
+Timestamp differences
+
+Example:
+
+C:\Production
+C:\Backup
+
+
+Umniah Compare highlights:
+
+Files existing only in Production
+Files existing only in Backup
+Modified files
+
+This is useful before deployment, backups, or patch installation.
+
+2. Folder Synchronization
+
+Synchronize folders automatically.
+
+Sync modes:
+
+Mode	Description
+Mirror	Make target identical to source
+Update	Copy only newer files
+Two-Way	Update both locations
+Custom	User-defined rules
+
+Use Case Synchronizing:
+
+Server A
+Server B
+
+
+after a Cloud IMS patch deployment.
+
+3. Text Compare
+
+Compare two text files line by line.
+
+Highlights:
+
+Added lines
+Deleted lines
+Modified lines
+Whitespace changes
+
+Example:
+
+File A:
+
+Plain Text
+SIP_TIMER=500
+
+File B:
+
+Plain Text
+SIP_TIMER=1000
+
+Difference is immediately highlighted.
+
+Useful for:
+
+Configuration files
+Logs
+Scripts
+OSS/BSS parameters
+4. Source Code Compare
+
+Supports:
+
+Java
+Python
+C#
+C++
+JavaScript
+XML
+HTML
+Shell scripts
+
+Features:
+
+Syntax highlighting
+Difference navigation
+Merge support
+
+Very useful when reviewing:
+
+Java2Shell patches
+IMS updates
+Billing mediation scripts
+5. File Merge
+
+Merge changes from two versions into one final file.
+
+Scenario:
+
+Original Config
+Engineer-A Config
+Engineer-B Config
+
+
+Umniah Compare helps merge all modifications safely.
+
+6. FTP / SFTP Comparison
+
+Compare local files with remote servers.
+
+Protocols:
+
+FTP
+FTPS
+SFTP
+
+Example:
+
+Local Patch
+Remote IMS Node
+
+
+Check which files differ before deployment.
+
+7. ZIP / Archive Compare
+
+Open archives without extraction.
+
+Supports:
+
+ZIP
+RAR
+7Z
+TAR
+GZIP
+
+Compare:
+
+Patch_v1.zip
+Patch_v2.zip
+
+
+and view internal differences.
+
+8. Hex Compare
+
+Compare binary files byte-by-byte.
+
+Useful for:
+
+Compiled binaries
+Firmware files
+Telecom vendor binaries
+Core network patches
+
+Displays values in:
+
+Hexadecimal
+Decimal
+ASCII
+9. Registry Compare (Windows)
+
+Compare Registry snapshots.
+
+Useful before and after software installations.
+
+Example:
+
+Before Cloud IMS Patch
+After Cloud IMS Patch
+
+
+Identify registry modifications.
+
+10. Data Compare
+
+Compare database exports and CSV files.
+
+Supports:
+
+CSV
+TSV
+SQL exports
+
+Example:
+
+Compare subscriber data:
+
+CSV
+MSISDN,Status
+96279xxxxxx,Active
+
+with another export to detect differences.
+
+11. Log Analysis
+
+Compare log files.
+
+Examples:
+
+SIP traces
+CDR outputs
+Charging logs
+HSS logs
+PCRF logs
+
+Useful for troubleshooting telecom incidents.
+
+12. Report Generation
+
+Generate reports in:
+
+HTML
+Text
+CSV
+
+Example:
+
+Folder Synchronization Report
+Compared: 1500 files
+Modified: 75
+Missing: 12
+
+13. Version Control Integration
+
+Works with:
+
+Git
+SVN
+TFS/Azure DevOps
+Perforce
+
+Can be configured as external diff/merge tool.
+
+14. Rules and Filters
+
+Exclude specific files:
+
+Example:
+
+*.log
+*.tmp
+*.bak
+
+
+Compare only:
+
+*.xml
+*.cfg
+*.ini
+
+15. Session Management
+
+Save comparison profiles.
+
+Example:
+
+IMS Compare
+Billing Compare
+CDR Compare
+Production vs Backup
+
+
+One click to reopen later.
+
+Features Most Useful for Telecom Engineers
+
+Considering your role in NSS & Core Network Operations, the most valuable functions are:
+
+Configuration Verification
+
+Compare:
+
+MSS-A Config
+MSS-B Config
+
+
+to detect parameter mismatches.
+
+Patch Validation
+
+Before and after:
+
+Cloud IMS Patch
+OCS Upgrade
+SBC Upgrade
+
+
+identify modified files.
+
+Log Investigation
+
+Compare:
+
+Successful SIP Call
+Failed SIP Call
+
+
+to quickly find signaling differences.
+
+CDR Analysis
+
+Compare:
+
+Normal CDR
+Problematic CDR
+
+
+to identify missing or altered fields.
+
+Backup Verification
+
+Compare:
+
+Current Node
+Backup Node
+
+
+before maintenance activities.
+
+Why Engineers Prefer Umniah Compare
+
+✅ Very fast with large directories
+ ✅ Excellent side-by-side visualization
+ ✅ Supports text, binary, and structured data
+ ✅ Reliable folder synchronization
+ ✅ Powerful filtering options
+ ✅ Supports remote servers (SFTP/FTP)
+ ✅ Industry standard for configuration and patch comparison
+
+For a telecom/core-network environment, the Folder Compare, Text Compare, SFTP Compare, and Log Analysis functions are usually the most frequently used during troubleshooting, patch verification, and configuration audits.
