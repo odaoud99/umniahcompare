@@ -11,3 +11,13 @@ for (const side of ['Left','Right']) {
 }
 
 w('wsSummary').textContent='Paste into either side, then compare';
+// Independent horizontal scrollbars for aligned result panes.
+const wsHorizontal=document.createElement('div');wsHorizontal.className='ws-horizontal';wsHorizontal.hidden=true;wsHorizontal.innerHTML='<div class="ws-hscroll" aria-label="Scroll source horizontally"><div></div></div><div class="ws-hscroll" aria-label="Scroll target horizontally"><div></div></div>';w('wsResults').after(wsHorizontal);
+const wsBars=wsHorizontal.querySelectorAll('.ws-hscroll');let wsOffsets=[0,0],wsWidths=[0,0];
+function wsMeasure(){wsWidths=[0,0];const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font='13px Consolas, monospace';for(const r of wsRows){for(let side=0;side<2;side++){const value=r[side+1];if(value!==null)wsWidths[side]=Math.max(wsWidths[side],ctx.measureText(value).width)}}for(let i=0;i<2;i++)wsBars[i].firstElementChild.style.width=Math.max(wsBars[i].clientWidth,wsWidths[i]+72)+'px'}
+const wsRenderOriginal=wsRender;wsRender=function(){wsRenderOriginal();for(const row of w('wsRows').children){for(let i=0;i<2;i++){let code=row.children[i].querySelector('code');code.style.transform=`translateX(${-wsOffsets[i]}px)`}}};
+wsBars.forEach((bar,i)=>bar.addEventListener('scroll',()=>{wsOffsets[i]=bar.scrollLeft;wsRender()}));
+const wsApplyOriginal=wsApply;wsApply=function(){wsHorizontal.hidden=false;wsApplyOriginal();wsMeasure();wsRender()};
+const wsEditOriginal=wsEdit;wsEdit=function(){wsHorizontal.hidden=true;wsEditOriginal()};
+window.addEventListener('resize',()=>{if(!wsHorizontal.hidden)wsMeasure()});
+w('wsEdit').onclick=()=>wsEdit();
