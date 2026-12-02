@@ -21,3 +21,8 @@ const wsApplyOriginal=wsApply;wsApply=function(){wsHorizontal.hidden=false;wsApp
 const wsEditOriginal=wsEdit;wsEdit=function(){wsHorizontal.hidden=true;wsEditOriginal()};
 window.addEventListener('resize',()=>{if(!wsHorizontal.hidden)wsMeasure()});
 w('wsEdit').onclick=()=>wsEdit();
+// Keep both result panes aligned when either horizontal scrollbar moves.
+let wsSyncing=false;
+function wsSyncScroll(source){if(wsSyncing)return;wsSyncing=true;const offset=source.scrollLeft;for(let i=0;i<2;i++){wsBars[i].scrollLeft=offset;wsOffsets[i]=offset}wsRender();wsSyncing=false}
+wsBars.forEach(bar=>bar.addEventListener('scroll',()=>wsSyncScroll(bar)));
+const wsMeasureOriginal=wsMeasure;wsMeasure=function(){wsMeasureOriginal();const width=Math.max(wsWidths[0],wsWidths[1])+72;wsBars.forEach(bar=>bar.firstElementChild.style.width=Math.max(bar.clientWidth,width)+'px')};
